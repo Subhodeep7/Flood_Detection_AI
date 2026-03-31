@@ -1,0 +1,31 @@
+# Stage 6: Full Multi-Task End-to-End Training
+_BASE_: "stage5_graph.yaml"
+
+STAGE: 6
+DESCRIPTION: "Full end-to-end model with all heads and multi-task loss"
+
+MODEL:
+  WEIGHTS: "output/stage5/model_final.pth"
+  FREEZE_BACKBONE: false
+  FREEZE_DECODER: false
+
+SOLVER:
+  IMS_PER_BATCH: 2
+  BASE_LR: 0.00002
+  MAX_ITER: 60000
+  STEPS: [42000, 54000]
+  WEIGHT_DECAY: 0.0001
+
+LOSS:
+  LAMBDA_SEG: 2.0
+  LAMBDA_BBOX: 5.0
+  LAMBDA_CLASS: 2.0
+  LAMBDA_DAMAGE: 1.0
+  LAMBDA_SUBMERGED: 1.0
+  LAMBDA_ACCESSIBILITY: 0.5
+
+EVAL:
+  EVAL_PERIOD: 2000
+  CHECKPOINT_PERIOD: 5000
+
+OUTPUT_DIR: "output/stage6"

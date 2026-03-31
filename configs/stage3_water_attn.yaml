@@ -1,0 +1,18 @@
+# Stage 3: + Water-Aware Attention Module
+_BASE_: "stage2_hybrid.yaml"
+
+STAGE: 3
+DESCRIPTION: "Adds spatial water-aware attention between backbone and FPN"
+
+MODEL:
+  WATER_ATTENTION: true
+  WATER_ATTN_REDUCTION: 16
+  WEIGHTS: "output/stage2/model_final.pth"
+
+SOLVER:
+  IMS_PER_BATCH: 2
+  BASE_LR: 0.00005
+  MAX_ITER: 30000
+  STEPS: [21000, 27000]
+
+OUTPUT_DIR: "output/stage3"

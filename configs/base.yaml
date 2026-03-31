@@ -1,0 +1,57 @@
+# Base configuration shared across all training stages
+
+MODEL:
+  NUM_CLASSES: 5          # building, vehicle, road, debris, water
+  NUM_OBJECT_QUERIES: 100 # for Stage 4 token decoder
+  VIT_MODEL: "vit_base_patch16_224"
+  HYBRID_FEAT_DIM: 256    # unified feature dimension
+  GNN_HIDDEN_DIM: 256
+  GNN_LAYERS: 2
+  GNN_PROXIMITY_THRESH: 64  # pixels
+
+DATA:
+  TRAIN_JSON: "data/train/annotations.json"
+  TRAIN_IMAGES: "data/train/images"
+  VAL_JSON: "data/val/annotations.json"
+  VAL_IMAGES: "data/val/images"
+  TEST_JSON: "data/test/annotations.json"
+  TEST_IMAGES: "data/test/images"
+  PIXEL_MEAN: [103.530, 116.280, 123.675]
+  PIXEL_STD: [1.0, 1.0, 1.0]
+  MIN_SIZE_TRAIN: [640, 672, 704, 736, 768, 800]
+  MAX_SIZE_TRAIN: 1333
+  MIN_SIZE_TEST: 800
+  MAX_SIZE_TEST: 1333
+
+AUGMENTATION:
+  RANDOM_FLIP: true
+  RANDOM_ROTATION: true
+  ROTATION_ANGLES: [-15, -10, -5, 0, 5, 10, 15]
+  COLOR_JITTER: true
+  GAUSSIAN_NOISE: true
+  ALTITUDE_SCALE: true
+  ALTITUDE_SCALE_RANGE: [0.8, 1.2]
+
+SOLVER:
+  IMS_PER_BATCH: 4
+  BASE_LR: 0.00025
+  MAX_ITER: 50000
+  WARMUP_ITERS: 1000
+  WARMUP_FACTOR: 0.001
+  GAMMA: 0.1
+  STEPS: [35000, 45000]
+  WEIGHT_DECAY: 0.0001
+  MOMENTUM: 0.9
+  CLIP_GRADIENTS:
+    ENABLED: true
+    CLIP_VALUE: 1.0
+
+LOSS:
+  LAMBDA_SEG: 1.0
+  LAMBDA_BBOX: 1.0
+  LAMBDA_DAMAGE: 0.5
+  LAMBDA_SUBMERGED: 0.5
+  LAMBDA_ACCESSIBILITY: 0.5
+
+OUTPUT_DIR: "output/base"
+SEED: 42

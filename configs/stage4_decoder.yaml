@@ -1,0 +1,27 @@
+# Stage 4: Object Token Decoder (DETR-style — replaces anchor-based RPN)
+_BASE_: "stage3_water_attn.yaml"
+
+STAGE: 4
+DESCRIPTION: "Object token decoder with learnable queries; no RPN anchors"
+
+MODEL:
+  OBJECT_TOKEN_DECODER: true
+  NUM_OBJECT_QUERIES: 100
+  DECODER_LAYERS: 6
+  DECODER_HEADS: 8
+  DECODER_FF_DIM: 2048
+  WEIGHTS: "output/stage3/model_final.pth"
+
+SOLVER:
+  IMS_PER_BATCH: 2
+  BASE_LR: 0.0001
+  MAX_ITER: 50000
+  STEPS: [35000, 45000]
+
+LOSS:
+  HUNGARIAN_MATCHING: true
+  LAMBDA_SEG: 2.0
+  LAMBDA_BBOX: 5.0
+  LAMBDA_CLASS: 2.0
+
+OUTPUT_DIR: "output/stage4"

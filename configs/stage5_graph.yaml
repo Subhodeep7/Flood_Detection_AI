@@ -1,0 +1,30 @@
+# Stage 5: Graph Neural Network Damage Refinement
+_BASE_: "stage4_decoder.yaml"
+
+STAGE: 5
+DESCRIPTION: "GNN-based graph damage refinement using spatial proximity graph"
+
+MODEL:
+  GRAPH_REFINEMENT: true
+  GNN_TYPE: "GAT"         # options: GCN, GAT, GraphSAGE
+  GNN_HIDDEN_DIM: 256
+  GNN_LAYERS: 2
+  GNN_HEADS: 4            # only used for GAT
+  GNN_PROXIMITY_THRESH: 64  # pixels — distance threshold for edges
+  WEIGHTS: "output/stage4/model_final.pth"
+
+SOLVER:
+  IMS_PER_BATCH: 2
+  BASE_LR: 0.00005
+  MAX_ITER: 25000
+  STEPS: [17500, 22500]
+  # Freeze backbone + decoder, train GNN only
+  FREEZE_BACKBONE: true
+  FREEZE_DECODER: true
+
+LOSS:
+  LAMBDA_DAMAGE: 1.0
+  LAMBDA_SUBMERGED: 1.0
+  LAMBDA_ACCESSIBILITY: 0.5
+
+OUTPUT_DIR: "output/stage5"
